@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videos-Downloader | V1 </title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* --- 1. Variables y Reset --- */
+        :root { 
+            --red: #e60023; 
+            --dark: #050b18; 
+            --glass: rgba(255, 255, 255, 0.1); 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--dark); color: white; overflow-x: hidden; }
+
+        /* --- 2. Componentes Fijos --- */
+        #particles-js { position: fixed; width: 100%; height: 100%; z-index: 1; top: 0; left: 0; }
+
+        /* --- 3. Modales y Popups --- */
+        #welcome-modal, #popup-ad {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 2000; display: flex; align-items: center; justify-content: center;
+            background: rgba(0,0,0,0.9);
+        }
+
+        #popup-ad { display: none; background: rgba(0,0,0,0.85); }
+
+        .modal-box {
+            background: white; color: black; padding: 30px; border-radius: 20px; 
+            text-align: center; width: 90%; max-width: 400px; box-shadow: 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        /* --- 4. Secciones de la Página --- */
+        .hero { position: relative; height: 100vh; display: flex; align-items: center; justify-content: center; z-index: 5; }
+        
+        .main-card {
+            background: var(--glass); backdrop-filter: blur(20px); padding: 50px 40px;
+            border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.15);
+            width: 90%; max-width: 500px; text-align: center;
+        }
+
+        .info-section, .reviews-section { 
+            position: relative; z-index: 5; padding: 80px 20px; text-align: center; 
+        }
+
+        .reviews-section { background: #02060f; }
+
+        /* --- 5. Elementos de UI --- */
+        input {
+            width: 100%; padding: 18px; border-radius: 15px; border: none; margin-bottom: 20px;
+            background: white; color: #111; font-size: 1rem; text-align: center; outline: none;
+        }
+
+        .btn-main {
+            width: 100%; padding: 18px; border: none; border-radius: 12px;
+            background: var(--red); color: white; font-weight: 900; cursor: pointer;
+            text-transform: uppercase; transition: 0.3s;
+        }
+
+        .review-card { 
+            background: rgba(255,255,255,0.05); padding: 25px; border-radius: 15px; 
+            margin: 20px auto; max-width: 800px; border-left: 5px solid var(--red); text-align: left; 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <div id="welcome-modal">
+        <div class="modal-box">
+            <h2 style="margin-bottom: 10px;">¡BIENVENIDO!</h2>
+            <p>Selecciona tu género para continuar:</p>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button onclick="setGender('BIENVENIDA')" style="flex:1; padding:15px; background:#ff69b4; border:none; border-radius:10px; color:white; font-weight:900; cursor:pointer;">MUJER</button>
+                <button onclick="setGender('BIENVENIDO')" style="flex:1; padding:15px; background:var(--red); border:none; border-radius:10px; color:white; font-weight:900; cursor:pointer;">HOMBRE</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="popup-ad">
+        <div class="modal-box">
+            <iframe id="adVideo" width="100%" height="200" src="https://www.youtube.com/embed/xGB-535iE7w?autoplay=1" frameborder="0" allow="autoplay" allowfullscreen style="border-radius: 10px;"></iframe>
+            <h3 style="color: var(--red); margin-top: 15px;">🕷 GAEL XIT V13 🕷</h3>
+            <p id="timer-text" style="margin-top:10px; font-weight:bold;">Espera <span id="count">20</span>s...</p>
+            <button id="skip-btn" onclick="cerrarAd()" style="display:none; margin-top:15px; width:100%; padding:12px; background:var(--red); color:white; border:none; border-radius:8px; cursor:pointer; font-weight:bold;">SALTAR ANUNCIO</button>
+        </div>
+    </div>
+
+    <main class="hero">
+        <div class="main-card">
+            <span style="color:#f1c40f; font-weight:900; font-size:0.8rem; letter-spacing:3px; margin-bottom:15px; display:block;">BY GAEL XIT</span>
+            <h1 id="saludo">HOLA</h1>
+            <input type="text" id="urlInput" placeholder="Pega el link aquí..." onfocus="lanzarAnuncio()">
+            <button class="btn-main" onclick="descargar()">DESCARGAR VÍDEO</button>
+        </div>
+    </main>
+
+    <section class="info-section">
+        <h2 style="color: var(--red); margin-bottom: 30px; text-transform: uppercase;">Guía de Uso</h2>
+        <p>Copia el Link • Pega en el cuadro • Descarga con Gael Xit</p>
+    </section>
+
+    <section class="reviews-section">
+        <h2 style="margin-bottom: 40px; letter-spacing: 2px;">RESEÑAS DEL SITIO (👑)</h2>
+        
+        <div class="review-card">
+            <p>"La velocidad descarga el video es increíble. He entrado en otros sitios y tardan horas."</p>
+            <span style="color:var(--red); font-weight:bold; display:block; margin-top:10px;">— JOSE</span>
+        </div>
+
+        <div class="review-card">
+            <p>"Me gusta mucho porque a veces TikTok se traba en mi cell, solo copio el url y descargo."</p>
+            <span style="color:var(--red); font-weight:bold; display:block; margin-top:10px;">— ANDRES</span>
+        </div>
+    </section>
+
+    <footer>
+        <p style="padding:40px; background:#010205; text-align:center;">© 2026 - <span style="color:var(--red); font-weight:bold;">GAEL XIT</span></p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // --- Funciones de Interfaz ---
+        function setGender(texto) {
+            document.getElementById("saludo").innerText = "¡" + texto + "!";
+            document.getElementById("welcome-modal").style.display = "none";
+        }
+
+        function descargar() { 
+            const link = document.getElementById('urlInput').value;
+            if(link) alert("Procesando descarga para: " + link);
+            else alert("Por favor, pega un link.");
+        }
+
+        // --- Lógica del Anuncio ---
+        function lanzarAnuncio() {
+            if (!localStorage.getItem('visto_xit')) {
+                document.getElementById('popup-ad').style.display = 'flex';
+                let tiempo = 20;
+                const interval = setInterval(() => {
+                    tiempo--;
+                    document.getElementById('count').innerText = tiempo;
+                    if(tiempo <= 0) {
+                        clearInterval(interval);
+                        document.getElementById('timer-text').style.display = 'none';
+                        document.getElementById('skip-btn').style.display = 'block';
+                    }
+                }, 1000);
+            }
+        }
+
+        function cerrarAd() {
+            const video = document.getElementById('adVideo');
+            video.src = video.src; // Resetea el video para parar el sonido
+            document.getElementById('popup-ad').style.display = 'none';
+            localStorage.setItem('visto_xit', 'true');
+        }
+
+        // --- Configuración Visual ---
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 80 },
+                "color": { "value": "#e60023" },
+                "size": { "value": 2.5 },
+                "line_linked": { "enable": true, "distance": 150, "color": "#e60023", "opacity": 0.3, "width": 1 },
+                "move": { "enable": true, "speed": 2 }
+            }
+        });
+    </script>
+</body>
+</html>
+    
